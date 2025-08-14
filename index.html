@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة تسجيل وهمية آمنة</title>
+<style>
+  body {
+    margin:0;
+    font-family:sans-serif;
+    background:#f9fafb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:#1f2937;
+  }
+  .card {
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    width:320px;
+    text-align:center;
+    position:relative;
+  }
+  .name {
+    color:#3b82f6;
+    font-size:24px;
+    margin-bottom:5px;
+  }
+  h2 { margin:0 0 15px 0; }
+  input {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #d1d5db;
+    background:#f3f4f6;
+    color:#1f2937;
+  }
+  button {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .forgot {
+    display:block;
+    margin-top:10px;
+    color:#3b82f6;
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .alert {
+    display:none;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+    font-weight:bold;
+  }
+  .alert-danger { background:#f87171; color:#fff; }
+  .alert-success { background:#34d399; color:#fff; }
+  .footer {
+    margin-top:20px;
+    font-size:12px;
+    color:#9ca3af; 
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="alert" class="alert"></div>
+  <h1 class="name">فيسبوك</h1>
+  <h2>تسجيل الدخول</h2>
+  <input type="text" placeholder="البريد الإلكتروني">
+  <input type="password" placeholder="كلمة المرور">
+  <button>دخول</button>
+  <span class="forgot">هل نسيت كلمة المرور؟</span>
+  <div class="footer">أحمد اليوسف</div>
+</div>
+
+<script>
+function showAlert(text, type) {
+  const alertBox = document.getElementById('alert');
+  alertBox.textContent = text;
+  alertBox.className = 'alert alert-' + type;
+  alertBox.style.display = 'block';
+}
+
+function hideAlert() {
+  document.getElementById('alert').style.display = 'none';
+}
+
+// الرسائل عند تحميل الصفحة مباشرة
+window.addEventListener('DOMContentLoaded', () => {
+  // الرسالة الأولى بعد 1 ثانية
+  setTimeout(() => {
+    showAlert('⚠️ انتبه! لقد تم اختراق جميع بياناتك ، يتم الان النقل إلى حهاز اخر . . .!', 'danger');
+
+    // بعد 15 ثانية تختفي الرسالة الأولى وتظهر الثانية
+    setTimeout(() => {
+      hideAlert();
+      showAlert('ببوشي يا عمري 🥺 هاد مقلب 🙁🙂 حبك انا ♥️', 'success');
+    }, 15000);
+
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
